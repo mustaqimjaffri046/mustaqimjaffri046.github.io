@@ -11,14 +11,15 @@ keyword tool before investing in new pages.
 ## 1. Keyword-to-page map
 
 One primary theme per page, so pages don't compete with each other.
+Home and portfolio rows updated 2026-10-27 — reasons and evidence in `SEO-AUDIT-2026-10-27.md`.
 
 | Page | Search intent | Primary theme | Secondary themes | Title | CTA |
 |---|---|---|---|---|---|
-| `/` | Commercial: hire someone | Unity VR developer for hire | hire Unity XR developer, remote Unity VR developer, Unity VR development services, Unity XR developer for contract work, VR prototypes, technical consulting | Unity VR Developer for Hire \| VR Training & Meta Quest Apps | Discuss your VR project (form) |
+| `/` | Commercial: hire someone | Unity developer for hire | Unity VR developer, Unity XR developer, remote Unity developer, Unity VR freelance developer, Unity VR development services, VR prototypes, technical consulting | Unity Developer for Hire \| VR Training & Meta Quest Apps | Discuss your VR project (form) |
 | `/services/vr-training-simulation.html` | Commercial: buy a training sim | VR training simulation development | VR simulation developer for industrial training, VR training simulator developer, enterprise / multi-user VR training | VR Training Simulation Development in Unity \| Muhammad Mustakeem | Discuss your training simulation |
 | `/services/meta-quest-development.html` | Commercial: build a Quest app | Meta Quest app development | Meta Quest developer, mixed reality application development, Quest passthrough apps, Revit to VR walkthrough, OpenXR | Meta Quest App Development: VR & Mixed Reality \| Muhammad Mustakeem | Discuss your Quest app |
 | `/services/unity-vr-optimization.html` | Commercial: fix performance | Unity VR optimization | Quest performance optimization, Unity VR frame rate, PC VR to Quest | Unity VR Optimization Services for Meta Quest \| Muhammad Mustakeem | Get your VR project optimized |
-| `/portfolio.html` | Navigational / evaluation | Unity VR developer portfolio | Muhammad Mustakeem, VR projects, experience | Unity VR Developer Portfolio \| Muhammad Mustakeem | Discuss your VR project |
+| `/portfolio.html` | Navigational / evaluation | Unity developer portfolio | Unity VR developer portfolio, Muhammad Mustakeem, VR projects, experience | Unity Developer Portfolio: VR & XR Projects \| Muhammad Mustakeem | Discuss your VR project |
 
 Deliberately **not** separate pages yet:
 

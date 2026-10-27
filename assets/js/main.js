@@ -1034,26 +1034,6 @@
     if (!node) {
       return;
     }
-    const fallbackTestimonials = [
-      {
-        quote: "Muhammad delivered polished gameplay systems with excellent optimization. The project quality exceeded our expectations.",
-        author: "Studio Client",
-        role: "Game Production Lead",
-        avatar: "SC"
-      },
-      {
-        quote: "His VR simulation work was technically strong and practical for real training scenarios. Great problem-solving under deadlines.",
-        author: "Enterprise Client",
-        role: "XR Program Manager",
-        avatar: "EC"
-      },
-      {
-        quote: "Clear communication, reliable delivery, and strong Unity expertise throughout development.",
-        author: "Freelance Client",
-        role: "Product Founder",
-        avatar: "FC"
-      }
-    ];
 
     function normalizeTestimonial(item) {
       if (typeof item === "string") {
@@ -1102,9 +1082,16 @@
     });
     const shortlist = picked.length > 0 ? picked : sanitized;
 
-    const finalTestimonials = shortlist.length > 0 ? shortlist : fallbackTestimonials;
+    // No stand-in quotes when the list is empty: a made-up review would read as a real one.
+    if (shortlist.length === 0) {
+      const section = node.closest("section");
+      if (section) {
+        section.hidden = true;
+      }
+      return;
+    }
 
-    node.innerHTML = finalTestimonials
+    node.innerHTML = shortlist
       .map(function (item) {
         const rating = item.rating || 0;
         let ratingMarkup = "";
@@ -1137,8 +1124,7 @@
           "<div class='testimonial-avatar-wrap'><span class='testimonial-avatar'>" + iconMarkup("user") + "</span></div>" +
           ratingMarkup +
           "<p class='testimonial-quote'>“" + (item.quote || "") + "”</p>" +
-          "<h3>" + (item.author || "") + "</h3>" +
-          metaMarkup +
+          "<p class='testimonial-author'><strong>" + (item.author || "") + "</strong>" + metaMarkup + "</p>" +
           badgeMarkup +
           "</article>"
         );

@@ -117,9 +117,9 @@ def skills(data):
     return "\n".join(out)
 
 
-def testimonials(data, author_style="heading"):
-    """Review cards. `author_style` keeps each page's existing markup: portfolio.html
-    uses a heading, index.html a bold line inside the card."""
+def testimonials(data):
+    """Review cards, shared by index.html and portfolio.html. The reviewer's username is a
+    bold line, not a heading: eight usernames as headings cluttered the page outline."""
     picked = [t for t in data["testimonials"] if t.get("featured")] or data["testimonials"]
     out = []
     for t in picked:
@@ -130,10 +130,7 @@ def testimonials(data, author_style="heading"):
         platform = str(t.get("platform") or t.get("source") or "").strip()
         badge = f"{platform} review" if platform else "Client review"
         country = f"<small>{esc(t['country'])}</small>" if t.get("country") else ""
-        if author_style == "paragraph":
-            author = f"<p class='testimonial-author'><strong>{esc(t['name'])}</strong>{country}</p>"
-        else:
-            author = f"<h3>{esc(t['name'])}</h3>{country}"
+        author = f"<p class='testimonial-author'><strong>{esc(t['name'])}</strong>{country}</p>"
         out.append(
             "<article class='testimonial-card'>"
             + (f"<p class='testimonial-rating' aria-label='Rated {rating} out of 5'>"
@@ -174,7 +171,7 @@ def main():
     write_blocks(PAGE, blocks)
     # The home page shows the same reviews. They used to be hand-written here, so editing
     # the JSON changed portfolio.html and silently left index.html saying something else.
-    write_blocks(HOME, {"testimonials": testimonials(data, author_style="paragraph")})
+    write_blocks(HOME, {"testimonials": testimonials(data)})
     print("prerendered", ", ".join(blocks), "(+ testimonials in index.html)")
 
 
