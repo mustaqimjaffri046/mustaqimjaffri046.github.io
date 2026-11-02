@@ -349,6 +349,56 @@
   }
 
   // Events go through analytics.js (loaded on every page); a no-op if it isn't present.
+  // Visitor-facing text this script writes itself. The translated home pages (/de/, /fr/)
+  // pick theirs by <html lang>; a missing language or key falls back to English.
+  const UI_TEXT = {
+    en: {
+      formInvalid: "Please fill in your name, a valid email, the service and project details.",
+      formSending: "Sending…",
+      formSent: "Thanks — your brief was sent. I'll reply by email.",
+      formFailed: "Sorry, the form couldn't send — your brief is ready below, please email it to me at {email}.",
+      copied: "Copied — paste into an email to {email}",
+      copyFailed: "Copy failed — email {email}",
+      videoHire: "Build something like this",
+      videoClose: "Close",
+      reviewsLink: "Read all reviews →",
+      themeToLight: "Switch to light mode",
+      themeToDark: "Switch to dark mode"
+    },
+    de: {
+      formInvalid: "Bitte geben Sie Ihren Namen, eine gültige E-Mail-Adresse, die Leistung und eine Projektbeschreibung an.",
+      formSending: "Wird gesendet…",
+      formSent: "Danke — Ihre Anfrage ist angekommen. Ich antworte per E-Mail.",
+      formFailed: "Das Formular konnte leider nicht gesendet werden. Ihre Anfrage steht unten bereit — bitte senden Sie sie per E-Mail an {email}.",
+      copied: "Kopiert — fügen Sie den Text in eine E-Mail an {email} ein",
+      copyFailed: "Kopieren fehlgeschlagen — schreiben Sie an {email}",
+      videoHire: "So etwas entwickeln lassen",
+      videoClose: "Schließen",
+      reviewsLink: "Alle Bewertungen lesen →",
+      themeToLight: "Zum hellen Design wechseln",
+      themeToDark: "Zum dunklen Design wechseln"
+    },
+    fr: {
+      formInvalid: "Merci d'indiquer votre nom, une adresse e-mail valide, le service et la description du projet.",
+      formSending: "Envoi en cours…",
+      formSent: "Merci — votre demande a bien été envoyée. Je vous réponds par e-mail.",
+      formFailed: "Le formulaire n'a pas pu être envoyé. Votre demande est prête ci-dessous : merci de me l'envoyer par e-mail à {email}.",
+      copied: "Copié — collez le texte dans un e-mail à {email}",
+      copyFailed: "La copie a échoué — écrivez-moi à {email}",
+      videoHire: "Créer un projet similaire",
+      videoClose: "Fermer",
+      reviewsLink: "Lire tous les avis →",
+      themeToLight: "Passer au thème clair",
+      themeToDark: "Passer au thème sombre"
+    }
+  };
+
+  function uiText(key, email) {
+    const lang = (document.documentElement.lang || "en").slice(0, 2).toLowerCase();
+    const text = (UI_TEXT[lang] && UI_TEXT[lang][key]) || UI_TEXT.en[key];
+    return text.replace("{email}", email || "");
+  }
+
   function track(name, props) {
     if (window.SiteAnalytics) {
       window.SiteAnalytics.track(name, props);
@@ -400,7 +450,7 @@
       }
       if (!form.checkValidity()) {
         form.reportValidity();
-        status.textContent = "Please fill in your name, a valid email, the service and project details.";
+        status.textContent = uiText("formInvalid");
         return;
       }
       const fields = Object.fromEntries(new FormData(form).entries());
@@ -410,7 +460,7 @@
       // Honeypot: people never see this field, simple bots fill it. Pretend success, send nothing.
       if (fields._gotcha) {
         form.reset();
-        status.textContent = "Thanks — your brief was sent. I'll reply by email.";
+        status.textContent = uiText("formSent");
         return;
       }
       delete fields._gotcha;
@@ -457,7 +507,7 @@
             }
             area.remove();
           }
-          copy.textContent = copied ? "Copied — paste into an email to " + email : "Copy failed — email " + email;
+          copy.textContent = uiText(copied ? "copied" : "copyFailed", email);
           if (copied) {
             track("lead_brief_copied", { service: fields.service || "" });
           }
@@ -466,7 +516,7 @@
       }
 
       if (endpoint) {
-        status.textContent = "Sending…";
+        status.textContent = uiText("formSending");
         try {
           const response = await fetch(endpoint, {
             method: "POST",
@@ -478,11 +528,11 @@
             throw new Error("HTTP " + response.status);
           }
           form.reset();
-          status.textContent = "Thanks — your brief was sent. I'll reply by email.";
+          status.textContent = uiText("formSent");
           track("generate_lead", { service: fields.service || "", budget: fields.budget || "", method: "form" });
           return;
         } catch (_error) {
-          status.textContent = "Sorry, the form couldn't send — your brief is ready below, please email it to me at " + email + ".";
+          status.textContent = uiText("formFailed", email);
           offerEmailFallback();
           track("lead_error", { method: "form" });
           return;
@@ -519,8 +569,8 @@
         dialog.innerHTML =
           "<div class='video-modal-frame'><iframe allow='autoplay; fullscreen' allowfullscreen></iframe></div>" +
           "<div class='video-modal-bar'><span data-video-title></span>" +
-          "<div class='project-actions'><a class='btn btn-primary btn-sm' href='#contact' data-video-hire>Build something like this</a>" +
-          "<button class='btn btn-ghost btn-sm' type='button' data-video-close>Close</button></div></div>";
+          "<div class='project-actions'><a class='btn btn-primary btn-sm' href='#contact' data-video-hire>" + escapeHtml(uiText("videoHire")) + "</a>" +
+          "<button class='btn btn-ghost btn-sm' type='button' data-video-close>" + escapeHtml(uiText("videoClose")) + "</button></div></div>";
         document.body.appendChild(dialog);
         // Clearing the iframe stops playback. Done directly for clicks; the close event
         // covers the Escape key (its dispatch is asynchronous and can be delayed).
@@ -995,7 +1045,7 @@
     if (reviewsNode && data.contact.reviewsUrl) {
       reviewsNode.innerHTML =
         "<a class='btn btn-secondary' href='" + escapeHtml(normalizeExternalUrl(data.contact.reviewsUrl)) +
-        "' target='_blank' rel='noopener'>Read all reviews →</a>";
+        "' target='_blank' rel='noopener'>" + escapeHtml(uiText("reviewsLink")) + "</a>";
       reviewsNode.hidden = false;
     }
 
@@ -1226,7 +1276,7 @@
     function paint() {
       document.documentElement.dataset.theme = state.mode;
       button.textContent = state.mode === "dark" ? "☀" : "☾";
-      button.setAttribute("aria-label", state.mode === "dark" ? "Switch to light mode" : "Switch to dark mode");
+      button.setAttribute("aria-label", uiText(state.mode === "dark" ? "themeToLight" : "themeToDark"));
     }
     try {
       state.mode = localStorage.getItem("portfolioTheme") || defaultTheme;
@@ -1481,7 +1531,20 @@
     }
   }
 
+  // setupBriefForm only runs once the data file has loaded (about a second on a cold visit).
+  // A submit before that would fall back to the browser's default GET and put the visitor's
+  // name, email and message in the page URL — so the native submit is always blocked.
+  function blockNativeBriefSubmit() {
+    const form = document.querySelector("[data-brief-form]");
+    if (form) {
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+      });
+    }
+  }
+
   async function init() {
+    blockNativeBriefSubmit();
     try {
       applyDesignTokens();
       setupThemeToggle();

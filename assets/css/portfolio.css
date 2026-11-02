@@ -1628,6 +1628,13 @@ html[data-theme="light"] .text-link {
   padding-top: 4rem;
 }
 
+/* German compounds ("VR-Trainingssimulationen") can be wider than a phone at heading size:
+   hyphenate them, and break as a last resort, instead of pushing the page sideways. */
+:lang(de) :is(h1, h2, h3) {
+  hyphens: auto;
+  overflow-wrap: anywhere;
+}
+
 .hire-hero h1 {
   font-size: clamp(2rem, 4.4vw, 3.4rem);
   line-height: 1.12;

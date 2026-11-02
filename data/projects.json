@@ -429,7 +429,7 @@
     "formEndpoint": "https://formspree.io/f/xaeewrrr",
     "whatsapp": "",
     "bookingUrl": "",
-    "reviewsUrl": ""
+    "reviewsUrl": "https://www.fiverr.com/mustakeemjaffri"
   },
   "socialLinks": [
     {
@@ -441,6 +441,11 @@
       "platform": "GitHub",
       "label": "GitHub",
       "url": "https://github.com/mustaqimjaffri046"
+    },
+    {
+      "platform": "Fiverr",
+      "label": "Fiverr",
+      "url": "https://www.fiverr.com/mustakeemjaffri"
     }
   ],
   "projects": [

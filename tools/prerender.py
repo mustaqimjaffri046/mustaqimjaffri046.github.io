@@ -117,9 +117,31 @@ def skills(data):
     return "\n".join(out)
 
 
-def testimonials(data):
-    """Review cards, shared by index.html and portfolio.html. The reviewer's username is a
-    bold line, not a heading: eight usernames as headings cluttered the page outline."""
+# Labels around the reviews on the translated home pages. The reviews themselves stay in
+# their original English: they are quotes, and a translation would put words in a client's mouth.
+REVIEW_LABELS = {
+    "en": {"rated": "Rated {rating} out of 5", "badge": "{platform} review", "fallback": "Client review"},
+    "de": {"rated": "Bewertet mit {rating} von 5", "badge": "{platform}-Bewertung", "fallback": "Kundenbewertung"},
+    "fr": {"rated": "Note : {rating} sur 5", "badge": "Avis {platform}", "fallback": "Avis client"},
+}
+TRANSLATED_HOMES = {"de": ROOT / "de" / "index.html", "fr": ROOT / "fr" / "index.html"}
+# Reviewer countries as they appear in the data. A country missing here shows in English.
+COUNTRY_NAMES = {
+    "de": {"United States": "USA", "United Kingdom": "Vereinigtes Königreich", "Ireland": "Irland",
+           "Italy": "Italien", "Bulgaria": "Bulgarien", "Hong Kong": "Hongkong", "Nigeria": "Nigeria",
+           "Germany": "Deutschland", "France": "Frankreich"},
+    "fr": {"United States": "États-Unis", "United Kingdom": "Royaume-Uni", "Ireland": "Irlande",
+           "Italy": "Italie", "Bulgaria": "Bulgarie", "Hong Kong": "Hong Kong", "Nigeria": "Nigeria",
+           "Germany": "Allemagne", "France": "France"},
+}
+
+
+def testimonials(data, lang="en"):
+    """Review cards, shared by index.html, portfolio.html and the translated home pages. The
+    reviewer's username is a bold line, not a heading: eight usernames as headings cluttered
+    the page outline."""
+    labels = REVIEW_LABELS[lang]
+    quote_lang = "" if lang == "en" else " lang='en'"
     picked = [t for t in data["testimonials"] if t.get("featured")] or data["testimonials"]
     out = []
     for t in picked:
@@ -128,15 +150,19 @@ def testimonials(data):
         # Name the platform a review came from, so it can be checked. Falls back to the
         # unattributed label while `platform` is empty. Same rule as main.js.
         platform = str(t.get("platform") or t.get("source") or "").strip()
-        badge = f"{platform} review" if platform else "Client review"
-        country = f"<small>{esc(t['country'])}</small>" if t.get("country") else ""
+        badge = labels["badge"].format(platform=platform) if platform else labels["fallback"]
+        country_name = COUNTRY_NAMES.get(lang, {}).get(t.get("country"), t.get("country"))
+        country = f"<small>{esc(country_name)}</small>" if country_name else ""
+        # German and French write 4,7 where English writes 4.7.
+        number = f"{rating:.1f}" if lang == "en" else f"{rating:.1f}".replace(".", ",")
+        spoken = f"{rating:g}" if lang == "en" else f"{rating:g}".replace(".", ",")
         author = f"<p class='testimonial-author'><strong>{esc(t['name'])}</strong>{country}</p>"
         out.append(
             "<article class='testimonial-card'>"
-            + (f"<p class='testimonial-rating' aria-label='Rated {rating} out of 5'>"
+            + (f"<p class='testimonial-rating' aria-label='{esc(labels['rated'].format(rating=spoken))}'>"
                f"<span class='testimonial-stars' aria-hidden='true'>{stars}</span>"
-               f"<span class='testimonial-rating-num'>{rating:.1f}</span></p>" if rating else "")
-            + f"<p class='testimonial-quote'>“{esc(t['text'])}”</p>"
+               f"<span class='testimonial-rating-num'>{number}</span></p>" if rating else "")
+            + f"<p class='testimonial-quote'{quote_lang}>“{esc(t['text'])}”</p>"
             + author
             + f"<span class='testimonial-badge'>{esc(badge)}</span></article>"
         )
@@ -172,7 +198,9 @@ def main():
     # The home page shows the same reviews. They used to be hand-written here, so editing
     # the JSON changed portfolio.html and silently left index.html saying something else.
     write_blocks(HOME, {"testimonials": testimonials(data)})
-    print("prerendered", ", ".join(blocks), "(+ testimonials in index.html)")
+    for lang, page in TRANSLATED_HOMES.items():
+        write_blocks(page, {"testimonials": testimonials(data, lang)})
+    print("prerendered", ", ".join(blocks), "(+ testimonials in index.html, de/, fr/)")
 
 
 if __name__ == "__main__":

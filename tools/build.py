@@ -21,7 +21,7 @@ FILES = [
     # silently loses verification.
     "googlec64db0e6d4d94ef3.html",
 ]
-DIRS = ["services", "assets"]
+DIRS = ["services", "assets", "de", "fr"]
 # The local editor (edit.html) writes to the browser only; it isn't part of the public site.
 SKIP = {"assets/js/edit.js", "assets/css/edit.css"}
 

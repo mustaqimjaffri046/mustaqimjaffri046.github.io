@@ -20,6 +20,8 @@ Home and portfolio rows updated 2026-10-27 — reasons and evidence in `SEO-AUDI
 | `/services/meta-quest-development.html` | Commercial: build a Quest app | Meta Quest app development | Meta Quest developer, mixed reality application development, Quest passthrough apps, Revit to VR walkthrough, OpenXR | Meta Quest App Development: VR & Mixed Reality \| Muhammad Mustakeem | Discuss your Quest app |
 | `/services/unity-vr-optimization.html` | Commercial: fix performance | Unity VR optimization | Quest performance optimization, Unity VR frame rate, PC VR to Quest | Unity VR Optimization Services for Meta Quest \| Muhammad Mustakeem | Get your VR project optimized |
 | `/portfolio.html` | Navigational / evaluation | Unity developer portfolio | Unity VR developer portfolio, Muhammad Mustakeem, VR projects, experience | Unity Developer Portfolio: VR & XR Projects \| Muhammad Mustakeem | Discuss your VR project |
+| `/de/` | Commercial: hire someone (Germany, Austria, Switzerland) | Unity-Entwickler VR-Training | VR-Trainingssimulation, VR-Schulung, Meta-Quest-App entwickeln lassen, Unity Freelancer VR, Unity-VR-Optimierung | Unity-Entwickler für VR-Training & Meta-Quest-Apps \| Freelance | VR-Projekt besprechen (form) |
+| `/fr/` | Commercial: hire someone (France, Belgium, Switzerland) | Développeur Unity freelance VR | simulation de formation en réalité virtuelle, formation VR, application Meta Quest, développeur réalité virtuelle | Développeur Unity freelance : formation VR et apps Meta Quest | Parler de votre projet VR (form) |
 
 Deliberately **not** separate pages yet:
 
@@ -28,8 +30,18 @@ Deliberately **not** separate pages yet:
 - **VR prototypes / technical consulting** — a home page service card and FAQ. A page makes
   sense once there are examples of prototype or review work to describe.
 - **Country pages** (USA, UK, Germany, UAE, Saudi Arabia) — would repeat the same content with
-  a different country name. Remote collaboration and time-zone facts are on the home page
-  instead. Add `hreflang` only if real translated pages (e.g. German, Arabic) are created.
+  a different country name (doorway pages). USA, UK and UAE are served by the English pages;
+  remote collaboration and time-zone facts are on the home page.
+- **Translated pages (added 2026-11-02):** `/de/` and `/fr/` are the home page in German and
+  French, linked to `/` with `hreflang` (en, de, fr, x-default) in each `<head>` and in
+  `sitemap.xml`. Keep the three blocks identical; a new language means adding it to all of
+  them. Reviews stay in their original English (they are quotes); the service, portfolio and
+  project pages are English only and are labelled "(Englisch)" / "(en anglais)" where linked.
+  The form sends English option values plus `language: de|fr`, so briefs arrive comparable.
+  Their FAQ says enquiries are welcome in German/French but project communication is in
+  English — change it if that's no longer true. **Have a native speaker proofread both pages**
+  (written by Claude, not reviewed). Arabic (UAE/Saudi) is deferred: Gulf B2B buyers mostly
+  search in English, and it needs a right-to-left layout.
 
 ## 2. Case studies: evidence and what's missing
 

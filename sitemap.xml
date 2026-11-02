@@ -1,10 +1,33 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Project pages (project?slug=...) are rendered by JavaScript from one template and are
-     left out until each strong project has its own static case-study page. -->
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+     left out until each strong project has its own static case-study page.
+     The home page exists in English, German and French: each of the three entries lists all
+     three (plus x-default), matching the hreflang links in the pages' <head>. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://mustakeem.pages.dev/</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-11-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mustakeem.pages.dev/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mustakeem.pages.dev/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mustakeem.pages.dev/fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mustakeem.pages.dev/"/>
+  </url>
+  <url>
+    <loc>https://mustakeem.pages.dev/de/</loc>
+    <lastmod>2026-11-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mustakeem.pages.dev/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mustakeem.pages.dev/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mustakeem.pages.dev/fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mustakeem.pages.dev/"/>
+  </url>
+  <url>
+    <loc>https://mustakeem.pages.dev/fr/</loc>
+    <lastmod>2026-11-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mustakeem.pages.dev/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mustakeem.pages.dev/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mustakeem.pages.dev/fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mustakeem.pages.dev/"/>
   </url>
   <url>
     <loc>https://mustakeem.pages.dev/services/vr-training-simulation</loc>
@@ -20,6 +43,6 @@
   </url>
   <url>
     <loc>https://mustakeem.pages.dev/portfolio</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-11-02</lastmod>
   </url>
 </urlset>
