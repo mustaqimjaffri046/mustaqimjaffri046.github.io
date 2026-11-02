@@ -52,6 +52,14 @@ wrangler pages deploy dist --project-name mustakeem --branch main
 `--branch main` matters: the current git branch is `portfolio-redesign`, and any other
 branch name makes a preview (noindex) deployment instead of production.
 
+Wrangler must be signed in as **muhammadmustakeem046@gmail.com** (`npx wrangler whoami`).
+That login sees two accounts, so the deploy asks which one: the project is in **Mustakeem**
+(`34402cbc93935ced42ebbee54aecb1f4`). In Git Bash, prefix the deploy with
+`CLOUDFLARE_ACCOUNT_ID=34402cbc93935ced42ebbee54aecb1f4`. A muhammad@deznar.com login fails
+with "Authentication error [code: 10000]": that user can't see the project. Fix it with
+`npx wrangler logout` then `npx wrangler login` while the browser is signed in to the gmail
+account on dash.cloudflare.com.
+
 ## Analytics and the contact form (both working)
 
 - **Contact form → Formspree** (2026-10-23). `contact.formEndpoint` in
