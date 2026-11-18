@@ -20,7 +20,7 @@
       "Unity VR Gameplay Programmer"
     ],
     "intro": "Unity VR developer building VR training simulations and Meta Quest applications.",
-    "about": "I'm a Unity developer with 4+ years of experience, currently a Senior Unity Developer at IDRAK AI building enterprise VR training simulations for aviation and warehouse operations. I work with Meta Quest, OpenXR, the Oculus SDK and the XR Interaction Toolkit, plus multiplayer with Photon PUN 2 and Unity Netcode. Before moving into XR, I built and published hyper-casual mobile games with Unity Ads.",
+    "about": "I'm a Unity developer with 4+ years of experience, currently a Senior Unity Developer at IDRAK AI building enterprise VR training simulations for aviation and warehouse operations. I work with Meta Quest, OpenXR, the Oculus SDK and the XR Interaction Toolkit, plus multiplayer with Photon PUN 2 and Unity Netcode. Before moving into XR, I built hyper-casual mobile games with Unity Ads.",
     "heroCtaText": "View Projects",
     "heroCtaTarget": "#projects",
     "copyright": "Muhammad Mustakeem",
@@ -184,24 +184,7 @@
       "description": "Unity mobile games with Unity Ads monetization."
     }
   ],
-  "achievements": [
-    {
-      "title": "500K+ Game Downloads",
-      "description": "Mobile games reached more than 500,000 downloads across app stores."
-    },
-    {
-      "title": "High User Ratings",
-      "description": "Maintained 4.5+ ratings on multiple published mobile games."
-    },
-    {
-      "title": "Performance Optimization",
-      "description": "Reduced VR lag by 40% through GPU optimization and occlusion culling."
-    },
-    {
-      "title": "User Retention Increase",
-      "description": "Improved retention by 30% using multiplayer features and reward systems."
-    }
-  ],
+  "achievements": [],
   "testimonials": [
     {
       "name": "gforgame",
@@ -268,23 +251,7 @@
       "featured": true
     }
   ],
-  "certifications": [
-    {
-      "title": "Unity Certified Professional Programmer"
-    },
-    {
-      "title": "Unity Certified VR Developer"
-    },
-    {
-      "title": "Oculus Developer Certification"
-    },
-    {
-      "title": "Unity Certified Essentials"
-    },
-    {
-      "title": "Cisco Unity Support Specialist"
-    }
-  ],
+  "certifications": [],
   "skillCategories": [
     {
       "id": "engine",
@@ -402,7 +369,7 @@
       "company": "IDRAK AI",
       "role": "Senior Unity Developer",
       "period": "Jun 2023 – Present",
-      "description": "Developing enterprise VR training simulations for aviation and warehouse industries. Implemented multiplayer collaboration systems and optimized VR performance achieving 90 FPS on Quest 2."
+      "description": "Developing enterprise VR training simulations for aviation and warehouse industries. Implemented multiplayer collaboration systems and optimized VR performance for standalone Quest headsets."
     },
     {
       "company": "AR IT ARK France",
@@ -414,7 +381,7 @@
       "company": "Freelance",
       "role": "Unity Developer",
       "period": "May 2022 – Dec 2022",
-      "description": "Developed and published multiple hyper-casual mobile games with Unity Ads monetization and multiplayer features."
+      "description": "Developed hyper-casual mobile games with Unity Ads monetization and multiplayer features."
     }
   ],
   "contact": {
@@ -452,12 +419,16 @@
     {
       "title": "HomeDecor",
       "slug": "homedecor",
-      "type": "VR Visualization",
-      "description": "A Meta Quest VR walkthrough of a home interior, built from a Revit architectural model.",
+      "type": "Mixed Reality App",
+      "description": "A Meta Quest 3 mixed reality application for home decoration and furniture placement. 3D assets go through a Revit-to-GLB pipeline, content is managed in a CMS, and models are delivered from the cloud and cached on the headset.",
       "technologies": [
         "Unity",
         "C#",
-        "Revit Models to Unity Scene"
+        "Meta Quest 3",
+        "Mixed Reality",
+        "Revit to GLB",
+        "CMS",
+        "Cloud model delivery"
       ],
       "images": [],
       "videos": [
@@ -467,14 +438,14 @@
       "demo": "",
       "playStore": "",
       "tags": [
-        "VR",
-        "Architecture"
+        "MR",
+        "Interior Design"
       ],
       "projectDetails": {
         "Role": "Unity / XR Developer",
-        "Tech": "Unity, C#, Oculus SDK, Revit model import",
-        "Challenge": "Turn heavy Revit architecture models into scenes that run smoothly on Quest",
-        "Outcome": "An explorable home interior on Oculus Quest 2"
+        "Platform": "Meta Quest 3 (mixed reality)",
+        "Tech": "Unity, C#, Revit-to-GLB asset pipeline, CMS-driven content, cloud model delivery with caching on the Quest",
+        "Use": "Home decoration and furniture placement"
       },
       "features": [],
       "screenshots": [],
@@ -581,7 +552,7 @@
       "title": "VR Plane Marshalling Trainer",
       "slug": "vr-plane-marshalling-trainer",
       "type": "VR Training Simulator",
-      "description": "An enterprise VR trainer that teaches aircraft marshalling signals and ramp procedures using realistic hand-gesture interactions on Oculus Quest. I built the gesture-recognition and signal-validation logic, the guided training flow with real-time feedback, and tuned rendering to hold a stable 90 FPS on standalone Quest hardware.",
+      "description": "An enterprise VR trainer that teaches aircraft marshalling signals and ramp procedures using realistic hand-gesture interactions on Oculus Quest. I built the gesture-recognition and signal-validation logic, the guided training flow with real-time feedback, and tuned rendering for standalone Quest hardware.",
       "technologies": [
         "Unity",
         "OpenXR",
@@ -603,7 +574,7 @@
         "Role": "Senior Unity / XR Developer",
         "Tech": "Unity, OpenXR, Oculus SDK, hand-gesture interaction",
         "Challenge": "Accurately recognize and validate standardized marshalling signals in VR",
-        "Outcome": "Delivered a hands-on Quest trainer running at a stable 90 FPS with real-time signal feedback"
+        "Outcome": "Delivered a hands-on Quest trainer with real-time signal feedback"
       },
       "features": [],
       "screenshots": [],
@@ -679,7 +650,7 @@
       "title": "Workers Posture Correction System",
       "slug": "workers-posture-correction-system",
       "type": "VR Training",
-      "description": "A VR training system that tracks a worker's body posture and gives real-time guidance to correct improper lifting and working positions, reducing injury risk. I built the joint-tracking and posture-analysis logic, the live visual cues that flag unsafe positions, and a session report that summarizes posture quality over a training run.",
+      "description": "A VR training system that tracks a worker's body posture and gives real-time guidance on lifting and working positions. I built the joint-tracking and posture-analysis logic, the live visual cues that flag unsafe positions, and a session report that summarizes posture quality over a training run.",
       "technologies": [
         "Unity",
         "VR Tracking",
@@ -826,7 +797,7 @@
       "title": "EcoQuest",
       "slug": "ecoquest",
       "type": "Mobile Game",
-      "description": "A published Unity mobile game built around procedural level generation and environmental gameplay. As sole developer I designed the procedural system that generates unique levels on each run, built the core gameplay loop and UI, and optimized the build for low-end Android devices to keep load times short and frame rates stable.",
+      "description": "A Unity mobile game built around procedural level generation and environmental gameplay. As sole developer I designed the procedural system that generates unique levels on each run, built the core gameplay loop and UI, and optimized the build for low-end Android devices.",
       "technologies": [
         "Unity",
         "C#",
@@ -851,7 +822,7 @@
         "Role": "Solo Unity Developer",
         "Tech": "Unity, C#, Procedural Generation",
         "Challenge": "Generate varied, balanced levels at runtime without hand-authoring each one",
-        "Outcome": "Shipped a replayable mobile game with procedurally generated levels optimized for low-end Android"
+        "Outcome": "A replayable mobile game with procedurally generated levels, optimized for low-end Android"
       },
       "features": [],
       "screenshots": [],

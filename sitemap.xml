@@ -7,7 +7,7 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://mustakeem.pages.dev/</loc>
-    <lastmod>2026-11-03</lastmod>
+    <lastmod>2026-11-17</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://mustakeem.pages.dev/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://mustakeem.pages.dev/de/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://mustakeem.pages.dev/fr/"/>
@@ -15,7 +15,7 @@
   </url>
   <url>
     <loc>https://mustakeem.pages.dev/de/</loc>
-    <lastmod>2026-11-02</lastmod>
+    <lastmod>2026-11-17</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://mustakeem.pages.dev/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://mustakeem.pages.dev/de/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://mustakeem.pages.dev/fr/"/>
@@ -23,7 +23,7 @@
   </url>
   <url>
     <loc>https://mustakeem.pages.dev/fr/</loc>
-    <lastmod>2026-11-02</lastmod>
+    <lastmod>2026-11-17</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://mustakeem.pages.dev/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://mustakeem.pages.dev/de/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://mustakeem.pages.dev/fr/"/>
@@ -31,18 +31,26 @@
   </url>
   <url>
     <loc>https://mustakeem.pages.dev/services/vr-training-simulation</loc>
-    <lastmod>2026-10-23</lastmod>
+    <lastmod>2026-11-17</lastmod>
   </url>
   <url>
     <loc>https://mustakeem.pages.dev/services/meta-quest-development</loc>
-    <lastmod>2026-10-23</lastmod>
+    <lastmod>2026-11-17</lastmod>
   </url>
   <url>
     <loc>https://mustakeem.pages.dev/services/unity-vr-optimization</loc>
-    <lastmod>2026-10-23</lastmod>
+    <lastmod>2026-11-17</lastmod>
   </url>
   <url>
     <loc>https://mustakeem.pages.dev/portfolio</loc>
-    <lastmod>2026-11-02</lastmod>
+    <lastmod>2026-11-17</lastmod>
+  </url>
+  <url>
+    <loc>https://mustakeem.pages.dev/work/vr-plane-marshalling-trainer</loc>
+    <lastmod>2026-11-17</lastmod>
+  </url>
+  <url>
+    <loc>https://mustakeem.pages.dev/work/warehouse-management-vr-simulator</loc>
+    <lastmod>2026-11-17</lastmod>
   </url>
 </urlset>

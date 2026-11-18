@@ -2748,3 +2748,22 @@ html[data-theme="light"] .check-list li::before {
     margin-bottom: 0.3rem;
   }
 }
+
+/* Case-study pages (work/*.html): project facts box. */
+.case-facts {
+  max-width: 68ch;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid rgba(0, 229, 255, 0.25);
+  border-radius: var(--card-radius);
+  background: rgba(15, 18, 40, 0.55);
+  font-size: 0.95rem;
+}
+
+html[data-theme="light"] .case-facts {
+  border-color: rgba(15, 23, 42, 0.12);
+  background: #ffffff;
+}
+
+.contact-points {
+  margin: 1rem 0 1.2rem;
+}
