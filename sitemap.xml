@@ -39,7 +39,7 @@
   </url>
   <url>
     <loc>https://mustakeem.pages.dev/services/unity-vr-optimization</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-11-23</lastmod>
   </url>
   <url>
     <loc>https://mustakeem.pages.dev/portfolio</loc>
@@ -52,5 +52,9 @@
   <url>
     <loc>https://mustakeem.pages.dev/work/warehouse-management-vr-simulator</loc>
     <lastmod>2026-11-17</lastmod>
+  </url>
+  <url>
+    <loc>https://mustakeem.pages.dev/guides/unity-vr-performance-optimization</loc>
+    <lastmod>2026-11-23</lastmod>
   </url>
 </urlset>

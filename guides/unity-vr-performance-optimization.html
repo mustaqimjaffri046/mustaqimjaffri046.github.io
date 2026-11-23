@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Optimize VR Performance in Unity for Meta Quest</title>
+  <meta name="description" content="A practical guide to Unity VR performance on Meta Quest 3 and Quest 2: frame budgets, finding CPU or GPU bottlenecks, draw calls, overdraw, lighting, memory and loading.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#050510">
+  <link rel="canonical" href="https://mustakeem.pages.dev/guides/unity-vr-performance-optimization">
+
+  <link rel="icon" type="image/png" href="../assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Fonts load without blocking the first paint; text shows in the fallback font until they arrive (display=swap). -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700&display=swap"></noscript>
+
+  <meta property="og:site_name" content="Muhammad Mustakeem">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How to Optimize VR Performance in Unity for Meta Quest">
+  <meta property="og:description" content="Frame budgets, finding the real bottleneck, and the fixes that matter most for Unity VR apps on Meta Quest 3 and Quest 2.">
+  <meta property="og:url" content="https://mustakeem.pages.dev/guides/unity-vr-performance-optimization">
+  <meta property="og:image" content="https://mustakeem.pages.dev/assets/preview/og-unity-vr-developer.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Muhammad Mustakeem - Unity VR developer">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Optimize VR Performance in Unity for Meta Quest">
+  <meta name="twitter:description" content="Frame budgets, finding the real bottleneck, and the fixes that matter most for Unity VR apps on Meta Quest 3 and Quest 2.">
+  <meta name="twitter:image" content="https://mustakeem.pages.dev/assets/preview/og-unity-vr-developer.jpg">
+  <link rel="stylesheet" href="../assets/css/portfolio.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://mustakeem.pages.dev/guides/unity-vr-performance-optimization#article",
+        "headline": "How to optimize VR performance in Unity for Meta Quest",
+        "description": "A practical guide to Unity VR performance on Meta Quest 3 and Quest 2: frame budgets, finding CPU or GPU bottlenecks, draw calls, overdraw, lighting, memory and loading.",
+        "url": "https://mustakeem.pages.dev/guides/unity-vr-performance-optimization",
+        "mainEntityOfPage": "https://mustakeem.pages.dev/guides/unity-vr-performance-optimization",
+        "image": "https://mustakeem.pages.dev/assets/preview/og-unity-vr-developer.jpg",
+        "datePublished": "2026-11-23",
+        "dateModified": "2026-11-23",
+        "inLanguage": "en",
+        "author": { "@type": "Person", "@id": "https://mustakeem.pages.dev/#person", "name": "Muhammad Mustakeem", "url": "https://mustakeem.pages.dev/" },
+        "about": ["Unity", "VR performance optimization", "Meta Quest 3", "Meta Quest 2", "OpenXR"]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://mustakeem.pages.dev/" },
+          { "@type": "ListItem", "position": 2, "name": "Unity VR Optimization", "item": "https://mustakeem.pages.dev/services/unity-vr-optimization" },
+          { "@type": "ListItem", "position": 3, "name": "Unity VR performance guide", "item": "https://mustakeem.pages.dev/guides/unity-vr-performance-optimization" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body data-depth="nested" data-page="service">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="bg-fx-layer" data-bg-fx>
+    <canvas id="particleCanvas" aria-hidden="true"></canvas>
+    <div class="cyber-grid" aria-hidden="true"></div>
+    <div class="gradient-orb orb-cyan" aria-hidden="true"></div>
+    <div class="gradient-orb orb-purple" aria-hidden="true"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../">Muhammad Mustakeem</a>
+      <nav class="site-nav" id="site-nav" data-nav-list aria-label="Main">
+        <a href="../services/vr-training-simulation">VR Training</a>
+        <a href="../services/meta-quest-development">Meta Quest</a>
+        <a href="../services/unity-vr-optimization">VR Optimization</a>
+        <a href="../portfolio">Portfolio</a>
+      </nav>
+      <div class="header-actions">
+        <button class="btn btn-ghost theme-toggle" data-theme-toggle type="button" aria-label="Switch to light mode">☀</button>
+        <a class="btn btn-primary header-cta" href="../?service=Unity%20VR%20Optimization#contact" data-track="cta_header">Hire Me</a>
+        <button class="nav-toggle" data-nav-toggle type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="site-nav">
+          <span class="nav-toggle-bar" aria-hidden="true"></span>
+          <span class="nav-toggle-bar" aria-hidden="true"></span>
+          <span class="nav-toggle-bar" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="service-page">
+    <section class="container service-hero">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a> <span aria-hidden="true">›</span> <a href="../services/unity-vr-optimization">Unity VR Optimization</a> <span aria-hidden="true">›</span> <span>Performance guide</span></nav>
+      <p class="section-kicker">Guide · Unity VR performance</p>
+      <h1>How to optimize VR performance in Unity for Meta Quest</h1>
+      <p class="service-intro">Unity VR performance work goes in a fixed order: know your frame budget, measure on the headset, find out whether the CPU or the GPU is the limit, then fix the biggest cost first. This guide walks through that order for Meta Quest 3 and Quest 2, with the checks I run on real projects. I'm a Senior Unity Developer at IDRAK AI, where I build and optimize enterprise VR training apps for standalone Quest.</p>
+      <dl class="featured-facts case-facts">
+        <dt>For</dt><dd>Unity developers and teams shipping to Meta Quest 3, Quest 2 or Quest 3S</dd>
+        <dt>Covers</dt><dd>Frame budgets, profiling, GPU and CPU fixes, memory and loading</dd>
+        <dt>Render pipeline</dt><dd>Written for URP with OpenXR; most points also apply to the Built-in pipeline</dd>
+        <dt>Updated</dt><dd>23 November 2026</dd>
+      </dl>
+    </section>
+
+    <nav class="container related-services" aria-label="On this page">
+      <h2 class="section-heading">On this page</h2>
+      <ul>
+        <li><a href="#budget">1. Know your frame budget</a></li>
+        <li><a href="#measure">2. Measure on the headset, not in the Editor</a></li>
+        <li><a href="#bound">3. Find out if you're CPU-bound or GPU-bound</a></li>
+        <li><a href="#settings">4. Get the project settings right first</a></li>
+        <li><a href="#gpu">5. Fix GPU cost: pixels, overdraw, lighting</a></li>
+        <li><a href="#drawcalls">6. Cut draw calls and triangles</a></li>
+        <li><a href="#cpu">7. Fix CPU cost: scripts, physics, garbage collection</a></li>
+        <li><a href="#memory">8. Memory, textures and loading</a></li>
+        <li><a href="#checklist">Quick checklist</a></li>
+      </ul>
+    </nav>
+
+    <section id="budget" class="container">
+      <h2 class="section-heading">1. Know your frame budget</h2>
+      <p class="service-intro">A VR app has to finish each frame, for both eyes, inside the headset's refresh interval. Miss it and the headset has to reproject an old frame, which users feel as judder, especially when they turn their head.</p>
+      <dl class="featured-facts case-facts">
+        <dt>72 Hz</dt><dd>about 13.9 ms per frame</dd>
+        <dt>90 Hz</dt><dd>about 11.1 ms per frame</dd>
+        <dt>120 Hz</dt><dd>about 8.3 ms per frame</dd>
+      </dl>
+      <p class="service-intro">Pick the refresh rate you will ship at before you optimize, and treat the budget as a hard limit with some headroom, because the operating system and other apps share the chip. Also note that Quest 3 renders more pixels per eye than Quest 2 (2064 × 2208 against 1832 × 1920). A faster chip does not mean a GPU-bound scene automatically runs better on Quest 3, so profile on every headset you support.</p>
+    </section>
+
+    <section id="measure" class="container">
+      <h2 class="section-heading">2. Measure on the headset, not in the Editor</h2>
+      <p class="service-intro">Frame times in the Unity Editor on a desktop GPU tell you almost nothing about a mobile chip in a headset. Build to the device and measure there.</p>
+      <ul class="symptom-list">
+        <li><strong>Unity Profiler</strong> connected to a Development Build on the headset (over USB or Wi-Fi) shows CPU time per system and per script, and GPU time where the device reports it.</li>
+        <li><strong>Frame Debugger</strong> shows every draw call in a frame, so you can see what is actually being rendered and why batching broke.</li>
+        <li><strong>Memory Profiler</strong> (package) shows which textures, meshes and audio clips use the memory.</li>
+        <li><strong>OVR Metrics Tool</strong> from Meta overlays live frame rate, CPU and GPU utilisation and stale frames inside the headset, which is useful in release builds where the Unity Profiler isn't connected.</li>
+        <li><strong>Meta Quest Developer Hub</strong> and Meta's RenderDoc build go deeper into GPU passes when you need to see what one frame costs on the GPU.</li>
+      </ul>
+      <p class="service-intro">Measure the same scenes, the same moments and the same build type before and after every change. Development builds add overhead, so confirm the final numbers on a release build.</p>
+    </section>
+
+    <section id="bound" class="container">
+      <h2 class="section-heading">3. Find out if you're CPU-bound or GPU-bound</h2>
+      <p class="service-intro">Most wasted optimization time comes from fixing the wrong side. If the GPU is the limit, cutting script time changes nothing, and the other way round.</p>
+      <ul class="symptom-list">
+        <li><strong>GPU-bound:</strong> GPU time is close to or over the budget, while the CPU spends a large part of the frame waiting for the GPU (wait markers such as <code>Gfx.WaitForPresentOnGfxThread</code> in the Profiler). Lowering the render scale makes it faster.</li>
+        <li><strong>CPU-bound:</strong> main-thread or render-thread time is over budget, and lowering the render scale changes little. Look at which scripts, physics steps or rendering setup work dominate.</li>
+        <li><strong>Spikes, not averages:</strong> a scene can average well inside the budget and still judder. Look at the worst frames: garbage collection, loading, instantiating objects and shader compilation are the usual causes.</li>
+      </ul>
+      <p class="service-intro">A quick test: drop the render scale sharply for one build. If the frame rate jumps, you're GPU-bound on pixels. If it doesn't move, look at the CPU or at vertex and draw-call cost.</p>
+    </section>
+
+    <section class="container">
+      <div class="cta-band">
+        <div>
+          <h2 class="section-heading">Short on time?</h2>
+          <p>I profile Unity VR projects on the headset and send back the bottlenecks ranked, with a fix plan. You decide who implements it.</p>
+        </div>
+        <div class="project-actions">
+          <a class="btn btn-primary btn-lg" href="../?service=Unity%20VR%20Optimization#contact" data-track="cta_guide_optimization_mid">Get a performance audit</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="settings" class="container">
+      <h2 class="section-heading">4. Get the project settings right first</h2>
+      <p class="service-intro">These settings cost nothing in content and are often wrong in projects that started as PC VR or as a desktop app.</p>
+      <ul class="symptom-list">
+        <li><strong>Multiview / Single Pass Instanced</strong> rendering in the OpenXR settings, so both eyes are drawn in one pass instead of two.</li>
+        <li><strong>IL2CPP and ARM64</strong> for the Android build.</li>
+        <li><strong>4× MSAA</strong> is the usual choice on Quest. It's cheap on the tile-based GPU and avoids the cost of post-process anti-aliasing.</li>
+        <li><strong>No HDR, no full-screen post-processing</strong> unless you have measured that you can afford it. Each full-screen pass is expensive on a mobile GPU.</li>
+        <li><strong>Turn off the URP Depth Texture and Opaque Texture</strong> unless a shader actually needs them; they force extra copies of the frame.</li>
+        <li><strong>Fixed foveated rendering</strong> lowers resolution at the edges of the lenses, where users notice least. Raise it until you can see it, then step back.</li>
+        <li><strong>Render scale and dynamic resolution</strong> are your safety valve for GPU cost, not a fix for a scene that is far over budget.</li>
+      </ul>
+    </section>
+
+    <section id="gpu" class="container">
+      <h2 class="section-heading">5. Fix GPU cost: pixels, overdraw, lighting</h2>
+      <ul class="symptom-list">
+        <li><strong>Overdraw:</strong> transparent materials, particles, UI panels and foliage drawn on top of each other multiply the pixel cost. Use opaque materials wherever you can, keep particles small and few, and avoid big transparent surfaces close to the camera.</li>
+        <li><strong>Alpha-tested materials</strong> (cutout) are costly on tile-based GPUs. Model the shape in geometry, or use them sparingly.</li>
+        <li><strong>Shaders:</strong> use simple shaders (URP Simple Lit, Baked Lit or Unlit) for most surfaces and save the full Lit shader for the objects users look at closely.</li>
+        <li><strong>Lighting:</strong> bake lighting into lightmaps and use light probes for moving objects. Real-time shadows and several real-time lights are among the most expensive things you can do on Quest.</li>
+        <li><strong>Reflections:</strong> baked reflection probes instead of real-time ones.</li>
+      </ul>
+    </section>
+
+    <section id="drawcalls" class="container">
+      <h2 class="section-heading">6. Cut draw calls and triangles</h2>
+      <p class="service-intro">Every draw call costs CPU time to set up, and dense scenes, such as warehouses, factories and imported CAD or Revit buildings, have thousands of objects. Meta's published guidance for Quest 2 has long been in the range of a few hundred draw calls and roughly 750,000 to 1,000,000 triangles per frame. Treat those as rough ceilings and measure your own scene.</p>
+      <ul class="symptom-list">
+        <li><strong>SRP Batcher</strong> on, with materials that share a shader variant.</li>
+        <li><strong>GPU instancing</strong> for repeated objects such as racks, boxes, chairs and props. In a warehouse trainer I worked on, repeated shelving and stock were the bulk of the scene, and instancing is what made that density practical on standalone VR.</li>
+        <li><strong>Static batching</strong> for scenery that never moves, keeping an eye on the memory it adds.</li>
+        <li><strong>Occlusion culling</strong> for interiors: in an aisle or a corridor, most of the building is hidden behind walls and racks and shouldn't be drawn.</li>
+        <li><strong>LODs and decimation</strong> for imported CAD and Revit models, which often carry far more detail than anyone can see in a headset. Remove hidden internal parts and merge small meshes that share a material.</li>
+        <li><strong>Texture atlases</strong> so more objects can share one material and batch together.</li>
+      </ul>
+    </section>
+
+    <section id="cpu" class="container">
+      <h2 class="section-heading">7. Fix CPU cost: scripts, physics, garbage collection</h2>
+      <ul class="symptom-list">
+        <li><strong>Garbage collection spikes:</strong> remove per-frame allocations, such as string building, LINQ, <code>new</code> lists and closures in <code>Update</code>. The Profiler's GC Alloc column shows where they come from.</li>
+        <li><strong>Cache lookups:</strong> no <code>GetComponent</code>, <code>Find</code> or <code>Camera.main</code> calls every frame.</li>
+        <li><strong>Fewer Update calls:</strong> run checks on events or on a timer instead of every frame, and disable components that aren't doing anything.</li>
+        <li><strong>Physics:</strong> use primitive colliders instead of mesh colliders where you can, set up the layer collision matrix so unrelated layers never test against each other, and choose the fixed timestep on purpose. A faster step makes held objects smoother but costs CPU.</li>
+        <li><strong>Pool objects</strong> that are spawned and destroyed often, instead of instantiating them mid-session.</li>
+        <li><strong>Warm up shaders</strong> during loading so the first appearance of an effect doesn't cause a hitch.</li>
+      </ul>
+    </section>
+
+    <section id="memory" class="container">
+      <h2 class="section-heading">8. Memory, textures and loading</h2>
+      <ul class="symptom-list">
+        <li><strong>Texture compression:</strong> ASTC for Android, with sizes set per texture. A 4K texture on a small prop is a common waste.</li>
+        <li><strong>Mipmaps on</strong> for 3D textures, so distant surfaces sample smaller images; off for UI that is always seen at the same size.</li>
+        <li><strong>Audio:</strong> stream long music clips and compress the rest, instead of keeping everything decompressed in memory.</li>
+        <li><strong>Addressables:</strong> load content when it is needed and release it afterwards, instead of keeping every scene's assets in memory from the start.</li>
+        <li><strong>Async loading:</strong> load scenes asynchronously behind a simple, cheap loading environment, so the headset keeps rendering at full rate while content loads.</li>
+        <li><strong>Build size:</strong> the build report and the Editor log show which assets take the most space; unused assets in <code>Resources</code> folders are always included.</li>
+      </ul>
+    </section>
+
+    <section id="checklist" class="container">
+      <h2 class="section-heading">Quick checklist</h2>
+      <ul class="check-list brief-checklist">
+        <li>Target refresh rate chosen, and the budget in milliseconds written down</li>
+        <li>Profiled on every target headset, on a release-like build</li>
+        <li>CPU-bound or GPU-bound decided before changing anything</li>
+        <li>Multiview, IL2CPP/ARM64, 4× MSAA, no HDR or unused URP textures</li>
+        <li>Lighting baked; real-time shadows and lights justified one by one</li>
+        <li>Overdraw from transparency, particles and UI checked</li>
+        <li>SRP Batcher, GPU instancing and occlusion culling working (confirm in the Frame Debugger)</li>
+        <li>No per-frame garbage, no hitches from loading or shader compilation</li>
+        <li>Textures compressed and sized; content loaded with Addressables when needed</li>
+        <li>Before and after numbers recorded on the same scenes and device</li>
+      </ul>
+    </section>
+
+    <section class="container">
+      <h2 class="section-heading">Unity VR performance FAQ</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Why does my Unity VR app run well in the Editor but stutter on Quest?</summary>
+          <p>The Editor uses your desktop CPU and GPU, which are many times faster than the mobile chip in a standalone headset, and it doesn't render at the headset's resolution and refresh rate. Only measurements on the headset count.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Is Quest 3 always faster than Quest 2?</summary>
+          <p>Its chip is faster, but it also renders more pixels per eye. A GPU-bound scene can still miss its budget on Quest 3, so profile on each headset you ship to.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What should I fix first?</summary>
+          <p>Whatever the profiler says is the biggest cost in your worst scene. Usually that's lighting and overdraw on the GPU side, or draw calls and per-frame allocations on the CPU side, but measure before you decide.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can a PC VR project be brought to standalone Quest?</summary>
+          <p>Usually yes, but it is more than a platform switch. Lighting, shaders, meshes and textures often need to be rebuilt for the Quest budget. Start with the heaviest scene so the risks show early. See <a class="text-link" href="../services/unity-vr-optimization#porting">how I approach porting</a>.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="cta-band">
+        <div>
+          <h2 class="section-heading">Want someone to do this on your project?</h2>
+          <p>Tell me the headset, the Unity version and where it slows down. I'll reply with next steps, usually a short profiling task first so fixes are quoted accurately.</p>
+        </div>
+        <div class="project-actions">
+          <a class="btn btn-primary btn-lg" href="../?service=Unity%20VR%20Optimization#contact" data-track="cta_guide_optimization_band">Get your VR project optimized</a>
+        </div>
+      </div>
+    </section>
+
+    <nav class="container related-services" aria-label="Related pages">
+      <h2 class="section-heading">Related</h2>
+      <ul>
+        <li><a href="../services/unity-vr-optimization">Unity VR optimization services</a> — audits, fixes and PC VR to Quest ports</li>
+        <li><a href="../work/warehouse-management-vr-simulator">Case study: warehouse VR training simulator</a> — a dense scene kept performant in VR</li>
+        <li><a href="../services/meta-quest-development">Meta Quest app development</a> — new standalone VR and mixed reality apps</li>
+        <li><a href="../services/vr-training-simulation">VR training simulation development</a> — guided, scored trainers</li>
+      </ul>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <small data-footer-copy>© Muhammad Mustakeem</small>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="../">Hire me</a>
+        <a href="../services/vr-training-simulation">VR Training Simulations</a>
+        <a href="../services/meta-quest-development">Meta Quest Development</a>
+        <a href="../services/unity-vr-optimization">Unity VR Optimization</a>
+        <a href="../portfolio">Portfolio</a>
+      </nav>
+    </div>
+  </footer>
+
+  <a class="mobile-cta btn btn-primary" href="../?service=Unity%20VR%20Optimization#contact" data-track="cta_mobile_sticky">Get your VR project optimized</a>
+
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/analytics.js"></script>
+  <script src="../assets/js/data-store.js"></script>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

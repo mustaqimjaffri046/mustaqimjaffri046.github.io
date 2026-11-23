@@ -24,6 +24,7 @@ Home and portfolio rows updated 2026-10-27 — reasons and evidence in `SEO-AUDI
 | `/fr/` | Commercial: hire someone (France, Belgium, Switzerland) | Développeur Unity freelance VR | simulation de formation en réalité virtuelle, formation VR, application Meta Quest, développeur réalité virtuelle | Développeur Unity VR freelance : formation VR et Meta Quest 3 | Parler de votre projet VR (form) |
 | `/work/vr-plane-marshalling-trainer` | Evaluation / project-specific | Aviation VR training case study | VR plane marshalling simulator, aircraft marshalling VR training | Aviation VR Training Case Study: Plane Marshalling Trainer | Discuss your VR trainer |
 | `/work/warehouse-management-vr-simulator` | Evaluation / project-specific | Warehouse VR training simulator | warehouse VR training, logistics VR simulator | Warehouse VR Training Simulator in Unity: Case Study | Discuss your VR trainer |
+| `/guides/unity-vr-performance-optimization` | Informational: how to fix it yourself | How to optimize VR performance in Unity | Unity VR optimization Quest, Quest frame budget, CPU vs GPU bound Unity VR | How to Optimize VR Performance in Unity for Meta Quest | Get a performance audit (form) |
 
 Case studies added 2026-11-17: facts only from `data/projects.json`, client unnamed, no media. Add measured results, screenshots or video only with the client's permission.
 
