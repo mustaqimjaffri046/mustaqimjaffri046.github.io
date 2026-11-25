@@ -1725,6 +1725,11 @@ html[data-theme="light"] .hire-stats strong {
   opacity: 0.8;
 }
 
+/* An odd last stat (the review rating) spans both columns instead of sitting alone in one. */
+.hire-stats li:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
 .platform-strip {
   grid-column: 1 / -1;
   display: flex;

@@ -129,16 +129,18 @@ TRANSLATED_HOMES = {"de": ROOT / "de" / "index.html", "fr": ROOT / "fr" / "index
 COUNTRY_NAMES = {
     "de": {"United States": "USA", "United Kingdom": "Vereinigtes Königreich", "Ireland": "Irland",
            "Italy": "Italien", "Bulgaria": "Bulgarien", "Hong Kong": "Hongkong", "Nigeria": "Nigeria",
-           "Germany": "Deutschland", "France": "Frankreich"},
+           "Germany": "Deutschland", "France": "Frankreich", "Sri Lanka": "Sri Lanka",
+           "Saudi Arabia": "Saudi-Arabien", "Australia": "Australien"},
     "fr": {"United States": "États-Unis", "United Kingdom": "Royaume-Uni", "Ireland": "Irlande",
            "Italy": "Italie", "Bulgaria": "Bulgarie", "Hong Kong": "Hong Kong", "Nigeria": "Nigeria",
-           "Germany": "Allemagne", "France": "France"},
+           "Germany": "Allemagne", "France": "France", "Sri Lanka": "Sri Lanka",
+           "Saudi Arabia": "Arabie saoudite", "Australia": "Australie"},
 }
 
 
 def testimonials(data, lang="en"):
     """Review cards, shared by index.html, portfolio.html and the translated home pages. The
-    reviewer's username is a bold line, not a heading: eight usernames as headings cluttered
+    reviewer's username is a bold line, not a heading: a dozen usernames as headings cluttered
     the page outline."""
     labels = REVIEW_LABELS[lang]
     quote_lang = "" if lang == "en" else " lang='en'"
