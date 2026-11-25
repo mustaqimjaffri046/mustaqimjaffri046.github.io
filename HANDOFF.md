@@ -49,6 +49,8 @@ Read this first, then `SEO-LAUNCH.md` (keyword map, claims to confirm, launch ch
 python tools/build.py
 wrangler pages deploy dist --project-name mustakeem --branch main
 ```
+Then, if pages were added or changed, `python tools/indexnow.py` tells Bing and other IndexNow
+engines (the key file `4aab5af7ef6a54d1191f66a99329fd7c.txt` must stay in the root and in `build.py`).
 `--branch main` matters: the current git branch is `portfolio-redesign`, and any other
 branch name makes a preview (noindex) deployment instead of production.
 
