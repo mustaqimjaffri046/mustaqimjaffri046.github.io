@@ -16,7 +16,7 @@ DIST = ROOT / "dist"
 
 FILES = [
     "index.html", "portfolio.html", "project.html", "videos.html", "404.html",
-    "sitemap.xml", "robots.txt", "_headers", "data/projects.json",
+    "sitemap.xml", "robots.txt", "_headers", "data/projects.json", "favicon.ico",
     # Google Search Console ownership proof: it must stay reachable or the site
     # silently loses verification.
     "googlec64db0e6d4d94ef3.html",
