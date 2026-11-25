@@ -20,6 +20,8 @@ FILES = [
     # Google Search Console ownership proof: it must stay reachable or the site
     # silently loses verification.
     "googlec64db0e6d4d94ef3.html",
+    # IndexNow key (Bing, Yandex and others): proves the URL submissions come from the site owner.
+    "4aab5af7ef6a54d1191f66a99329fd7c.txt",
 ]
 DIRS = ["services", "work", "guides", "assets", "de", "fr"]
 # The local editor (edit.html) writes to the browser only; it isn't part of the public site.

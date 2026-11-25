@@ -35,7 +35,7 @@
   </url>
   <url>
     <loc>https://mustakeem.pages.dev/services/meta-quest-development</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-11-25</lastmod>
   </url>
   <url>
     <loc>https://mustakeem.pages.dev/services/unity-vr-optimization</loc>
@@ -55,6 +55,14 @@
   </url>
   <url>
     <loc>https://mustakeem.pages.dev/guides/unity-vr-performance-optimization</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-11-25</lastmod>
+  </url>
+  <url>
+    <loc>https://mustakeem.pages.dev/guides/revit-to-unity-vr-walkthrough</loc>
+    <lastmod>2026-11-25</lastmod>
+  </url>
+  <url>
+    <loc>https://mustakeem.pages.dev/guides/port-pc-vr-to-meta-quest</loc>
+    <lastmod>2026-11-25</lastmod>
   </url>
 </urlset>
