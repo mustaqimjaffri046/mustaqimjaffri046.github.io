@@ -14,13 +14,13 @@
       "Unity Simulation Developer",
       "VR Training App Developer",
       "Real-Time 3D & XR Developer",
-      "Unity Netcode Developer",
+      "Photon Multiplayer Developer",
       "Interactive XR Systems Developer",
       "Spatial Computing Developer",
       "Unity VR Gameplay Programmer"
     ],
     "intro": "Unity VR developer building VR training simulations and Meta Quest applications.",
-    "about": "I'm a Unity developer with 4+ years of experience, currently a Senior Unity Developer at IDRAK AI building enterprise VR training simulations for aviation and warehouse operations. I work with Meta Quest, OpenXR, the Oculus SDK and the XR Interaction Toolkit, plus multiplayer with Photon PUN 2 and Unity Netcode. Before moving into XR, I built hyper-casual mobile games with Unity Ads.",
+    "about": "I'm a Unity VR / XR developer with 4+ years of experience. As Unity Engineer at PROCARMA I built a server-configured content platform for an Android Unity app used by 100+ automotive dealerships, plus Photon Fusion 2 multiplayer. Before that I was the sole developer of enterprise VR training simulations for aviation and warehouse operations at IDRAK AI. I work with Meta Quest, OpenXR, the Meta XR SDK, MRUK and the XR Interaction Toolkit.",
     "heroCtaText": "View Projects",
     "heroCtaTarget": "#projects",
     "copyright": "Muhammad Mustakeem",
@@ -165,7 +165,7 @@
     },
     {
       "title": "Meta Quest App Development",
-      "description": "Standalone Quest apps built with OpenXR, the Oculus SDK and the XR Interaction Toolkit."
+      "description": "Standalone Quest apps built with OpenXR, the Meta XR SDK and the XR Interaction Toolkit."
     },
     {
       "title": "Unity VR Optimization",
@@ -173,7 +173,7 @@
     },
     {
       "title": "Multiplayer & Co-op VR",
-      "description": "Shared VR sessions with Photon PUN 2, Unity Netcode and Relay."
+      "description": "Shared VR sessions with Photon Fusion 2 and Photon PUN 2."
     },
     {
       "title": "3D Visualization & VR Walkthroughs",
@@ -287,11 +287,11 @@
   "skillCategories": [
     {
       "id": "engine",
-      "title": "Game Engines"
+      "title": "Engine & Rendering"
     },
     {
       "id": "programming",
-      "title": "Programming"
+      "title": "Programming & Backend"
     },
     {
       "id": "vr",
@@ -312,11 +312,15 @@
   ],
   "skills": [
     {
-      "name": "Unity",
+      "name": "Unity 6",
       "category": "engine"
     },
     {
-      "name": "Construct 3",
+      "name": "URP",
+      "category": "engine"
+    },
+    {
+      "name": "HDRP",
       "category": "engine"
     },
     {
@@ -328,11 +332,19 @@
       "category": "programming"
     },
     {
-      "name": "Oculus SDK",
-      "category": "vr"
+      "name": "TypeScript",
+      "category": "programming"
     },
     {
-      "name": "AR Foundation",
+      "name": "Node.js",
+      "category": "programming"
+    },
+    {
+      "name": "REST APIs",
+      "category": "programming"
+    },
+    {
+      "name": "Meta XR SDK",
       "category": "vr"
     },
     {
@@ -340,28 +352,48 @@
       "category": "vr"
     },
     {
-      "name": "WebXR",
+      "name": "MRUK",
       "category": "vr"
     },
     {
-      "name": "SteamVR",
+      "name": "XR Interaction Toolkit",
       "category": "vr"
     },
     {
-      "name": "ARCore",
+      "name": "AR Foundation",
       "category": "vr"
+    },
+    {
+      "name": "Hand tracking",
+      "category": "vr"
+    },
+    {
+      "name": "Spatial anchors",
+      "category": "vr"
+    },
+    {
+      "name": "WebXR / 8th Wall",
+      "category": "vr"
+    },
+    {
+      "name": "Photon Fusion 2",
+      "category": "multiplayer"
     },
     {
       "name": "Photon PUN 2",
       "category": "multiplayer"
     },
     {
-      "name": "Unity Netcode",
-      "category": "multiplayer"
+      "name": "Unity Profiler",
+      "category": "optimization"
     },
     {
-      "name": "Unity Relay",
-      "category": "multiplayer"
+      "name": "OVR Metrics Tool",
+      "category": "optimization"
+    },
+    {
+      "name": "RenderDoc",
+      "category": "optimization"
     },
     {
       "name": "GPU Instancing",
@@ -376,6 +408,10 @@
       "category": "optimization"
     },
     {
+      "name": "glTFast runtime loading",
+      "category": "optimization"
+    },
+    {
       "name": "Memory Profiling",
       "category": "optimization"
     },
@@ -384,11 +420,19 @@
       "category": "tools"
     },
     {
-      "name": "Jira",
+      "name": "Unity Version Control",
+      "category": "tools"
+    },
+    {
+      "name": "Unity Cloud Build",
       "category": "tools"
     },
     {
       "name": "Blender",
+      "category": "tools"
+    },
+    {
+      "name": "Jira",
       "category": "tools"
     },
     {
@@ -398,22 +442,46 @@
   ],
   "experience": [
     {
+      "company": "PROCARMA",
+      "role": "Unity Engineer",
+      "period": "Sep 2025 – Present",
+      "description": "Built a server-configured content platform for a production Android Unity app used by 100+ automotive dealerships: a TypeScript admin dashboard and Node.js/TypeScript backend, per-dealership JSON configuration, version-based AssetBundle delivery from a CDN and offline caching. Implemented Photon Fusion 2 multiplayer for AutoVerse, a shared dealership world."
+    },
+    {
+      "company": "DEZNAR (freelance client)",
+      "role": "Freelance XR Developer",
+      "period": "Jan 2026 – Oct 2026",
+      "description": "Built HomeDecor MR for Meta Quest 3: MRUK room and plane detection, furniture placement on real surfaces, persistent spatial anchors, and a Revit-to-GLB content pipeline delivered by CDN and loaded at runtime with glTFast."
+    },
+    {
+      "company": "Fiverr",
+      "role": "Freelance Unity / XR Developer",
+      "period": "Jun 2024 – Present",
+      "description": "Features, fixes and gameplay improvements in existing client Unity projects. 44 reviews, 5.0 average rating, 21 clients in 15 countries."
+    },
+    {
       "company": "IDRAK AI",
       "role": "Senior Unity Developer",
-      "period": "Jun 2023 – Present",
-      "description": "Developing enterprise VR training simulations for aviation and warehouse industries. Implemented multiplayer collaboration systems and optimized VR performance for standalone Quest headsets."
+      "period": "Jun 2023 – Aug 2025",
+      "description": "Sole developer of two enterprise VR training simulations for Meta Quest 2 and Quest 3 (Plane Marshalling Trainer, Warehouse Management Sim), from requirements to delivery: hand-tracked signal detection, scenario-based task flows with scoring, and on-device profiling and optimization. Also built small multiplayer mobile games with Photon PUN 2."
     },
     {
       "company": "AR IT ARK France",
-      "role": "Junior Unity Developer",
+      "role": "Junior Unity Programmer",
       "period": "Apr 2023 – Jun 2023",
-      "description": "Built WebXR gallery templates and implemented ARCore marker tracking with improved asset loading performance."
+      "description": "Built a browser-based AR gallery (Unity WebGL with 8th Wall image-marker tracking) and implemented procedural level generation for EcoQuest."
     },
     {
-      "company": "Freelance",
+      "company": "Freelance (Fiverr, Upwork, direct clients)",
       "role": "Unity Developer",
       "period": "May 2022 – Dec 2022",
-      "description": "Developed hyper-casual mobile games with Unity Ads monetization and multiplayer features."
+      "description": "Debugged and fixed issues in existing client Unity projects."
+    },
+    {
+      "company": "NFC IET Software House",
+      "role": "Unity Prototype Developer",
+      "period": "Aug 2021 – Feb 2022",
+      "description": "Developed 2D and 3D Unity gameplay prototypes for the university's software house."
     }
   ],
   "contact": {
@@ -452,7 +520,7 @@
       "title": "HomeDecor",
       "slug": "homedecor",
       "type": "Mixed Reality App",
-      "description": "A Meta Quest 3 mixed reality application for home decoration and furniture placement. 3D assets go through a Revit-to-GLB pipeline, content is managed in a CMS, and models are delivered from the cloud and cached on the headset.",
+      "description": "A Meta Quest 3 mixed reality application for home decoration and furniture placement, built for DEZNAR. It uses MRUK room and plane detection and persistent spatial anchors; Revit models are converted to GLB, optimized in Blender, managed in a CMS, delivered by CDN, loaded at runtime with glTFast and cached on the headset.",
       "technologies": [
         "Unity",
         "C#",
@@ -474,9 +542,9 @@
         "Interior Design"
       ],
       "projectDetails": {
-        "Role": "Unity / XR Developer",
+        "Role": "Freelance XR developer (client: DEZNAR)",
         "Platform": "Meta Quest 3 (mixed reality)",
-        "Tech": "Unity, C#, Revit-to-GLB asset pipeline, CMS-driven content, cloud model delivery with caching on the Quest",
+        "Tech": "Unity 6, C#, Meta XR SDK, MRUK, XR Interaction Toolkit, glTFast, Revit-to-GLB pipeline, CMS and CDN delivery with caching on the Quest",
         "Use": "Home decoration and furniture placement"
       },
       "features": [],
@@ -493,7 +561,7 @@
       "technologies": [
         "Unity",
         "C#",
-        "Oculus SDK",
+        "Meta XR SDK",
         "VR Interaction"
       ],
       "images": [],
@@ -509,9 +577,9 @@
       ],
       "projectDetails": {
         "Role": "Unity / XR Developer",
-        "Tech": "Unity, C#, Oculus SDK",
+        "Tech": "Unity, C#, Meta XR SDK",
         "Challenge": "Make a full building with interactive displays run smoothly in standalone VR",
-        "Outcome": "A walkable lab and office tour on Oculus Quest 2"
+        "Outcome": "A walkable lab and office tour on Meta Quest 2"
       },
       "features": [],
       "screenshots": []
@@ -539,9 +607,9 @@
       ],
       "projectDetails": {
         "Role": "Unity / XR Developer",
-        "Tech": "Unity, C#, Oculus SDK, Revit model import",
+        "Tech": "Unity, C#, Meta XR SDK, Revit model import",
         "Challenge": "Turn heavy Revit architecture models into scenes that run smoothly on Quest",
-        "Outcome": "A room interior viewable at real scale on Oculus Quest 2"
+        "Outcome": "A room interior viewable at real scale on Meta Quest 2"
       },
       "features": [],
       "screenshots": [],
@@ -557,7 +625,7 @@
       "technologies": [
         "Unity",
         "C#",
-        "Oculus SDK",
+        "Meta XR SDK",
         "Environment Design"
       ],
       "images": [],
@@ -573,9 +641,9 @@
       ],
       "projectDetails": {
         "Role": "Unity / XR Developer",
-        "Tech": "Unity, C#, Oculus SDK",
+        "Tech": "Unity, C#, Meta XR SDK",
         "Challenge": "Keep a dense, detailed historical environment smooth on Quest",
-        "Outcome": "An explorable pyramid interior on Oculus Quest 2"
+        "Outcome": "An explorable pyramid interior on Meta Quest 2"
       },
       "features": [],
       "screenshots": []
@@ -584,11 +652,11 @@
       "title": "VR Plane Marshalling Trainer",
       "slug": "vr-plane-marshalling-trainer",
       "type": "VR Training Simulator",
-      "description": "An enterprise VR trainer that teaches aircraft marshalling signals and ramp procedures using realistic hand-gesture interactions on Oculus Quest. I built the gesture-recognition and signal-validation logic, the guided training flow with real-time feedback, and tuned rendering for standalone Quest hardware.",
+      "description": "An enterprise VR trainer that teaches aircraft marshalling signals and ramp procedures using realistic hand-gesture interactions on Meta Quest. I built the gesture-recognition and signal-validation logic, the guided training flow with real-time feedback, and tuned rendering for standalone Quest hardware.",
       "technologies": [
         "Unity",
         "OpenXR",
-        "Oculus SDK",
+        "Meta XR SDK",
         "VR Interaction"
       ],
       "images": [],
@@ -604,7 +672,7 @@
       ],
       "projectDetails": {
         "Role": "Senior Unity / XR Developer",
-        "Tech": "Unity, OpenXR, Oculus SDK, hand-gesture interaction",
+        "Tech": "Unity, OpenXR, Meta XR SDK, hand-gesture interaction",
         "Challenge": "Accurately recognize and validate standardized marshalling signals in VR",
         "Outcome": "Delivered a hands-on Quest trainer with real-time signal feedback"
       },
@@ -647,7 +715,7 @@
       "title": "Warehouse Management VR Simulator",
       "slug": "warehouse-management-vr-simulator",
       "type": "Enterprise VR",
-      "description": "An enterprise VR simulator that trains staff on warehouse operations and logistics workflows — picking, scanning, stacking and safe handling. I built the interactive task system with step-by-step scoring, the multiplayer-ready scene structure, and applied GPU instancing and occlusion culling to keep the dense warehouse environment performant in VR.",
+      "description": "An enterprise VR simulator that trains staff on warehouse operations and logistics workflows — picking, scanning, stacking and safe handling. I built the interactive task system with step-by-step scoring, and applied GPU instancing and occlusion culling to keep the dense warehouse environment performant in VR.",
       "technologies": [
         "Unity",
         "OpenXR",
@@ -829,7 +897,7 @@
       "title": "EcoQuest",
       "slug": "ecoquest",
       "type": "Mobile Game",
-      "description": "A Unity mobile game built around procedural level generation and environmental gameplay. As sole developer I designed the procedural system that generates unique levels on each run, built the core gameplay loop and UI, and optimized the build for low-end Android devices.",
+      "description": "A Unity mobile game built around procedural level generation and environmental gameplay. At AR IT ARK France I implemented its procedural level generation.",
       "technologies": [
         "Unity",
         "C#",
@@ -864,7 +932,7 @@
       "title": "Merge 2048 3D",
       "slug": "merge-2048-3d",
       "type": "Mobile Game",
-      "description": "3D puzzle game with multiplayer mechanics and scalable gameplay systems.",
+      "description": "Fiverr client project: I implemented features, fixed bugs and improved gameplay systems in this 3D merge puzzle game.",
       "technologies": [
         "Unity",
         "Photon"
@@ -884,7 +952,7 @@
       "title": "AiSort Puzzle",
       "slug": "aisort-puzzle",
       "type": "Mobile Game",
-      "description": "Puzzle sorting game released on the App Store with strong ratings.",
+      "description": "Fiverr client project: features, bug fixes and gameplay improvements in a puzzle sorting game.",
       "technologies": [
         "Unity"
       ],
@@ -903,10 +971,10 @@
       "title": "KnockDown VR",
       "slug": "knockdown-vr",
       "type": "VR Simulation",
-      "description": "Physics-based VR training simulator.",
+      "description": "A VR training prototype for Meta Quest with hand tracking, built with OpenXR, the Meta XR SDK and the XR Interaction Toolkit.",
       "technologies": [
         "Unity",
-        "Oculus SDK"
+        "Meta XR SDK"
       ],
       "images": [],
       "videos": [

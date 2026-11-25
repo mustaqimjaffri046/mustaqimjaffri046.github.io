@@ -15,7 +15,7 @@
   </url>
   <url>
     <loc>https://mustakeem.pages.dev/de/</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-11-25</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://mustakeem.pages.dev/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://mustakeem.pages.dev/de/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://mustakeem.pages.dev/fr/"/>
@@ -23,7 +23,7 @@
   </url>
   <url>
     <loc>https://mustakeem.pages.dev/fr/</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-11-25</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://mustakeem.pages.dev/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://mustakeem.pages.dev/de/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://mustakeem.pages.dev/fr/"/>
@@ -39,19 +39,23 @@
   </url>
   <url>
     <loc>https://mustakeem.pages.dev/services/unity-vr-optimization</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-11-25</lastmod>
   </url>
   <url>
     <loc>https://mustakeem.pages.dev/portfolio</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-11-25</lastmod>
   </url>
   <url>
     <loc>https://mustakeem.pages.dev/work/vr-plane-marshalling-trainer</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-11-25</lastmod>
   </url>
   <url>
     <loc>https://mustakeem.pages.dev/work/warehouse-management-vr-simulator</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-11-25</lastmod>
+  </url>
+  <url>
+    <loc>https://mustakeem.pages.dev/work/homedecor-mixed-reality-app</loc>
+    <lastmod>2026-11-25</lastmod>
   </url>
   <url>
     <loc>https://mustakeem.pages.dev/guides/vr-training-simulation-cost</loc>

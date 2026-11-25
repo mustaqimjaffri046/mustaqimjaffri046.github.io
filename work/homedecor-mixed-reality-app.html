@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HomeDecor Case Study: Mixed Reality Interior Design on Quest 3</title>
+  <meta name="description" content="Case study: HomeDecor, a Meta Quest 3 mixed reality app built for DEZNAR in Unity 6 with MRUK, persistent spatial anchors and a Revit-to-GLB pipeline loaded at runtime with glTFast.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#050510">
+  <link rel="canonical" href="https://mustakeem.pages.dev/work/homedecor-mixed-reality-app">
+
+  <link rel="icon" type="image/png" href="../assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Fonts load without blocking the first paint; text shows in the fallback font until they arrive (display=swap). -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700&display=swap"></noscript>
+
+  <meta property="og:site_name" content="Muhammad Mustakeem">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="HomeDecor Case Study: Mixed Reality Interior Design on Quest 3">
+  <meta property="og:description" content="How I built a Meta Quest 3 mixed reality interior-design app for DEZNAR: MRUK scene understanding, persistent spatial anchors and runtime-loaded architectural models.">
+  <meta property="og:url" content="https://mustakeem.pages.dev/work/homedecor-mixed-reality-app">
+  <meta property="og:image" content="https://mustakeem.pages.dev/assets/preview/og-unity-vr-developer.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Muhammad Mustakeem - Unity VR developer">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="HomeDecor Case Study: Mixed Reality Interior Design on Quest 3">
+  <meta name="twitter:description" content="How I built a Meta Quest 3 mixed reality interior-design app for DEZNAR: MRUK scene understanding, persistent spatial anchors and runtime-loaded architectural models.">
+  <meta name="twitter:image" content="https://mustakeem.pages.dev/assets/preview/og-unity-vr-developer.jpg">
+  <link rel="stylesheet" href="../assets/css/portfolio.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://mustakeem.pages.dev/work/homedecor-mixed-reality-app#article",
+        "headline": "Case study: HomeDecor, a mixed reality interior-design app for Meta Quest 3",
+        "description": "A Meta Quest 3 mixed reality app built for DEZNAR in Unity 6: MRUK room and plane detection, furniture placement on real surfaces, persistent spatial anchors, and a Revit-to-GLB content pipeline delivered by CDN and loaded at runtime with glTFast.",
+        "url": "https://mustakeem.pages.dev/work/homedecor-mixed-reality-app",
+        "mainEntityOfPage": "https://mustakeem.pages.dev/work/homedecor-mixed-reality-app",
+        "image": "https://mustakeem.pages.dev/assets/preview/og-unity-vr-developer.jpg",
+        "datePublished": "2026-11-25",
+        "dateModified": "2026-11-25",
+        "inLanguage": "en",
+        "author": { "@type": "Person", "@id": "https://mustakeem.pages.dev/#person", "name": "Muhammad Mustakeem", "url": "https://mustakeem.pages.dev/" },
+        "about": ["Mixed reality", "Meta Quest 3", "Unity", "MRUK", "Spatial anchors", "Interior design", "glTF"]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://mustakeem.pages.dev/" },
+          { "@type": "ListItem", "position": 2, "name": "Portfolio", "item": "https://mustakeem.pages.dev/portfolio" },
+          { "@type": "ListItem", "position": 3, "name": "HomeDecor mixed reality app", "item": "https://mustakeem.pages.dev/work/homedecor-mixed-reality-app" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body data-depth="nested" data-page="service">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="bg-fx-layer" data-bg-fx>
+    <canvas id="particleCanvas" aria-hidden="true"></canvas>
+    <div class="cyber-grid" aria-hidden="true"></div>
+    <div class="gradient-orb orb-cyan" aria-hidden="true"></div>
+    <div class="gradient-orb orb-purple" aria-hidden="true"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../">Muhammad Mustakeem</a>
+      <nav class="site-nav" id="site-nav" data-nav-list aria-label="Main">
+        <a href="../services/vr-training-simulation">VR Training</a>
+        <a href="../services/meta-quest-development">Meta Quest</a>
+        <a href="../services/unity-vr-optimization">VR Optimization</a>
+        <a href="../portfolio">Portfolio</a>
+      </nav>
+      <div class="header-actions">
+        <button class="btn btn-ghost theme-toggle" data-theme-toggle type="button" aria-label="Switch to light mode">☀</button>
+        <a class="btn btn-primary header-cta" href="../?service=Meta%20Quest%20App%20Development#contact" data-track="cta_header">Hire Me</a>
+        <button class="nav-toggle" data-nav-toggle type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="site-nav">
+          <span class="nav-toggle-bar" aria-hidden="true"></span>
+          <span class="nav-toggle-bar" aria-hidden="true"></span>
+          <span class="nav-toggle-bar" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="service-page">
+    <section class="container service-hero">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a> <span aria-hidden="true">›</span> <a href="../portfolio">Portfolio</a> <span aria-hidden="true">›</span> <span>HomeDecor mixed reality app</span></nav>
+      <p class="section-kicker">Case study · Mixed reality on Meta Quest 3</p>
+      <h1>Case study: HomeDecor, a mixed reality interior-design app for Meta Quest 3</h1>
+      <p class="service-intro">A Meta Quest 3 mixed reality app that places furniture and finishes in the user's real room, built for DEZNAR. I built the Unity app, its mixed reality features and the content pipeline that takes architectural models from Revit to the headset.</p>
+      <dl class="featured-facts case-facts">
+        <dt>Client</dt><dd>DEZNAR</dd>
+        <dt>Type</dt><dd>Mixed reality interior-design app</dd>
+        <dt>Platform</dt><dd>Meta Quest 3 (passthrough)</dd>
+        <dt>My role</dt><dd>Freelance XR developer: app, mixed reality features and content pipeline</dd>
+        <dt>Period</dt><dd>Jan 2026 – Oct 2026</dd>
+        <dt>Stack</dt><dd>Unity 6, C#, Meta XR SDK, MRUK, AR Foundation, XR Interaction Toolkit, OpenXR, glTFast</dd>
+      </dl>
+    </section>
+
+    <section class="container">
+      <div class="featured-grid">
+        <article class="featured-card">
+          <div class="featured-media">
+            <button type="button" class="featured-play" data-play-video="https://drive.google.com/file/d/1PIHpqt2UIBQsEM1jlnv9a_nAIL_iYZtd/view?usp=sharing" data-video-title="HomeDecor">
+              <img class="featured-poster" src="https://drive.google.com/thumbnail?id=1PIHpqt2UIBQsEM1jlnv9a_nAIL_iYZtd&amp;sz=w1280" alt="HomeDecor mixed reality app demo on Meta Quest 3" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('.featured-media').classList.add('is-missing')">
+              <span class="featured-play-badge"><span aria-hidden="true">▶</span> Watch demo</span>
+            </button>
+          </div>
+          <div class="featured-body">
+            <p class="featured-kicker">Demo</p>
+            <h3>HomeDecor on Meta Quest 3</h3>
+            <p class="featured-desc">Furniture placed on real surfaces in passthrough, moved, rotated and scaled by hand.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="container">
+      <h2 class="section-heading">The problem</h2>
+      <p class="service-intro">Furniture and finishes are hard to judge from a catalogue or a floor plan: what matters is how they look and fit in the actual room. HomeDecor lets people see furniture, wall and floor finishes and lighting inside their own room at real scale. The furniture models come from Revit architectural models, so the app also needed a way to get those models onto the headset without shipping a new build for every addition to the catalogue.</p>
+    </section>
+
+    <section class="container">
+      <h2 class="section-heading">What I built</h2>
+      <div class="why-grid">
+        <article class="reason">
+          <h3>Room scanning and scene understanding</h3>
+          <p>MRUK room scanning and plane detection give the app the walls, floor and surfaces of the real room.</p>
+        </article>
+        <article class="reason">
+          <h3>Furniture on real surfaces</h3>
+          <p>Furniture is placed on detected real-world surfaces in passthrough, then moved, rotated and scaled by hand.</p>
+        </article>
+        <article class="reason">
+          <h3>Placement that persists</h3>
+          <p>Spatial anchors keep each piece where the user left it, so the arrangement is still there in the next session.</p>
+        </article>
+        <article class="reason">
+          <h3>Real-world measurement</h3>
+          <p>Users can measure distances in their real room on the headset.</p>
+        </article>
+        <article class="reason">
+          <h3>Walls, floors and lighting</h3>
+          <p>Different textures and materials can be applied to walls and floors, and the lighting can be adjusted.</p>
+        </article>
+        <article class="reason">
+          <h3>Models loaded at runtime</h3>
+          <p>Architectural models are downloaded and loaded while the app runs, instead of being built into the app.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="container">
+      <h2 class="section-heading">Technical approach: from Revit to the headset</h2>
+      <ol class="symptom-list">
+        <li><strong>Revit to GLB.</strong> Architectural models are exported from Revit as GLB.</li>
+        <li><strong>Optimized in Blender</strong> so the models are practical for a standalone headset.</li>
+        <li><strong>Uploaded through the CMS dashboard</strong>, which describes the available content with JSON configuration.</li>
+        <li><strong>Delivered by CDN</strong> to the Quest app.</li>
+        <li><strong>Loaded at runtime with glTFast</strong> in Unity, so new models don't need a new app build.</li>
+        <li><strong>Cached on the headset</strong> after download.</li>
+      </ol>
+      <p class="service-intro">The mixed reality side uses the Meta XR SDK and MRUK for scene understanding and spatial anchors, with AR Foundation and the XR Interaction Toolkit for placement and hand interaction, on Unity 6 with OpenXR.</p>
+    </section>
+
+    <section class="container">
+      <h2 class="section-heading">Outcome</h2>
+      <p class="service-intro">The result is a mixed reality app for Meta Quest 3 that places furniture and finishes in a real room and keeps the arrangement between sessions, with a content pipeline that brings new architectural models to the headset without a new app build. The CMS, source code and client assets are private, so I don't publish them or usage figures here.</p>
+    </section>
+
+    <section class="container">
+      <h2 class="section-heading">Where the same approach fits</h2>
+      <p class="service-intro">The same building blocks of scene understanding, surface placement, persistent anchors and runtime-loaded models suit furniture and interior retail, architecture and real-estate previews, showroom configurators, and equipment placement or site planning in a real space.</p>
+    </section>
+
+    <section class="container">
+      <div class="cta-band">
+        <div>
+          <h2 class="section-heading">Planning a mixed reality app for Quest?</h2>
+          <p>Tell me what the app should place in the real room, where your 3D models come from and your timeline. I'll reply with questions, a technical approach and a quote split into milestones.</p>
+        </div>
+        <div class="project-actions">
+          <a class="btn btn-primary btn-lg" href="../?service=Meta%20Quest%20App%20Development#contact" data-track="cta_case_homedecor">Discuss your MR app</a>
+        </div>
+      </div>
+    </section>
+
+    <nav class="container related-services" aria-label="Related pages">
+      <h2 class="section-heading">Related</h2>
+      <ul>
+        <li><a href="../services/meta-quest-development#mixed-reality">Meta Quest app development</a> — standalone VR and mixed reality apps</li>
+        <li><a href="../guides/revit-to-unity-vr-walkthrough">Revit to Unity VR guide</a> — getting architectural models into a headset</li>
+        <li><a href="../services/unity-vr-optimization">Unity VR optimization</a> — profiling and fixes for Quest</li>
+        <li><a href="vr-plane-marshalling-trainer">Case study: VR plane marshalling trainer</a> — hand-gesture VR training</li>
+        <li><a href="../portfolio#projects">All projects</a> — every VR project with a demo video</li>
+      </ul>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <small data-footer-copy>© Muhammad Mustakeem</small>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="../">Hire me</a>
+        <a href="../services/vr-training-simulation">VR Training Simulations</a>
+        <a href="../services/meta-quest-development">Meta Quest Development</a>
+        <a href="../services/unity-vr-optimization">Unity VR Optimization</a>
+        <a href="../portfolio">Portfolio</a>
+      </nav>
+    </div>
+  </footer>
+
+  <a class="mobile-cta btn btn-primary" href="../?service=Meta%20Quest%20App%20Development#contact" data-track="cta_mobile_sticky">Discuss your MR app</a>
+
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/analytics.js"></script>
+  <script src="../assets/js/data-store.js"></script>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>
