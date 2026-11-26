@@ -21,7 +21,9 @@ ENDPOINT = "https://api.indexnow.org/indexnow"
 
 
 def sitemap_urls():
-    with urllib.request.urlopen(f"https://{HOST}/sitemap.xml") as response:
+    # Cloudflare answers 403 to Python's default "Python-urllib" user agent, so name the client.
+    request = urllib.request.Request(f"https://{HOST}/sitemap.xml", headers={"User-Agent": "indexnow-submit/1.0"})
+    with urllib.request.urlopen(request) as response:
         return re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", response.read().decode("utf-8"))
 
 
