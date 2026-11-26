@@ -680,7 +680,8 @@
       "screenshots": [],
       "featured": true,
       "featuredOrder": 2,
-      "highlight": "Teaches aircraft marshalling signals on Quest with hand-gesture recognition and real-time feedback."
+      "highlight": "Teaches aircraft marshalling signals on Quest with hand-gesture recognition and real-time feedback.",
+      "poster": "assets/images/posters/vr-plane-marshalling-trainer.webp"
     },
     {
       "title": "Wardrobe Management VR",
@@ -741,7 +742,7 @@
       "features": [],
       "screenshots": [],
       "clip": "",
-      "poster": "",
+      "poster": "assets/images/posters/warehouse-management-vr-simulator.webp",
       "highlight": "Trains staff on picking, scanning and safe handling; GPU instancing and occlusion culling keep the dense warehouse scene at VR frame rates.",
       "featured": true,
       "featuredOrder": 1
@@ -777,7 +778,8 @@
       "screenshots": [],
       "featured": true,
       "featuredOrder": 3,
-      "highlight": "Tracks a worker's posture in VR and flags unsafe lifting and working positions in real time."
+      "highlight": "Tracks a worker's posture in VR and flags unsafe lifting and working positions in real time.",
+      "poster": "assets/images/posters/workers-posture-correction-system.webp"
     },
     {
       "title": "Event Management Simulation",
